@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment — NEVER push this (contains private key)
+.env
+
+# Database — contains user data
+data/dadl.sqlite
+data/*.sqlite
+
+# Compiled contract artifacts
+artifacts/
+cache/
+
+# Solc binary
+bin/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PM2
+.pm2/
+
+# PDF files
+*.pdf

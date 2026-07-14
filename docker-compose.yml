@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  mini-dadl:
+    container_name: mini-dadl
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - dadl-data:/app/data
+    env_file:
+      - .env
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: "1.0"
+
+volumes:
+  dadl-data:
+    driver: local
