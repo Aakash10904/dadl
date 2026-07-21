@@ -37,5 +37,9 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD wget -qO- http://localhost:3000/metrics || exit 1
 
-# Run seed script then start server
+# Run seed script then start server 
 CMD ["sh", "-c", "node scripts/seed-blocklist.js && node src/server.js"]
+
+
+
+#ignore the node_modules directory and any other files that are not needed in the final image
